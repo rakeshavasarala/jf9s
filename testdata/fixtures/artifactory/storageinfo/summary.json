@@ -1,0 +1,29 @@
+{
+  "binariesSummary": {
+    "binariesCount": "12",
+    "binariesSize": "3.48 MB",
+    "artifactsSize": "4.00 MB",
+    "optimization": "5.82%",
+    "itemsCount": "20",
+    "artifactsCount": "12"
+  },
+  "fileStoreSummary": {
+    "storageType": "filesystem",
+    "storageDirectory": "/var/opt/jfrog/artifactory/data/filestore",
+    "totalSpace": "204.28 GB",
+    "usedSpace": "32.22 GB (15.77%)",
+    "freeSpace": "172.06 GB (84.23%)"
+  },
+  "repositoriesSummaryList": [
+    {
+      "repoKey": "libs-releases-local",
+      "repoType": "LOCAL",
+      "foldersCount": 2,
+      "filesCount": 5,
+      "usedSpace": "1.24 MB",
+      "itemsCount": 7,
+      "packageType": "Generic",
+      "percentage": "2.08%"
+    }
+  ]
+}

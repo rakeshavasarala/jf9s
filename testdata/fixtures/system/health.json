@@ -1,0 +1,15 @@
+{
+  "router": {
+    "node_id": "node-1",
+    "state": "HEALTHY",
+    "message": "OK"
+  },
+  "services": [
+    {
+      "service_id": "jfrt",
+      "node_id": "node-1",
+      "state": "HEALTHY",
+      "message": "OK"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "uri": "http://localhost:8081/artifactory/api/build/my-build/51",
+  "buildInfo": {
+    "name": "my-build",
+    "number": "51",
+    "started": "2024-01-15T10:30:00.000Z",
+    "buildAgent": {"name": "GENERIC", "version": "1.0"},
+    "agent": {"name": "GENERIC", "version": "1.0"},
+    "modules": [
+      {
+        "id": "mod-1",
+        "artifacts": [
+          {"type": "txt", "sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709", "name": "readme.txt"}
+        ],
+        "dependencies": [
+          {"type": "jar", "sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709", "id": "g:a:1", "scopes": ["compile"]}
+        ]
+      }
+    ]
+  }
+}

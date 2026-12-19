@@ -1,0 +1,16 @@
+[
+  {
+    "key": "libs-releases-local",
+    "type": "LOCAL",
+    "description": "Local repository for in-house libraries",
+    "url": "http://localhost:8081/artifactory/libs-releases-local",
+    "packageType": "Generic"
+  },
+  {
+    "key": "docker-remote",
+    "type": "REMOTE",
+    "description": "Remote docker",
+    "url": "https://registry-1.docker.io/",
+    "packageType": "Docker"
+  }
+]

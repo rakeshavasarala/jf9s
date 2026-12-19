@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: jf9s-postgres
+    environment:
+      POSTGRES_DB: artifactory
+      POSTGRES_USER: artifactory
+      POSTGRES_PASSWORD: password
+    volumes:
+      - jf9s-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U artifactory -d artifactory"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  artifactory:
+    image: releases-docker.jfrog.io/jfrog/artifactory-oss:latest
+    container_name: jf9s-artifactory
+    ports:
+      - "8081:8081"
+      - "8082:8082"
+    volumes:
+      - jf9s-artifactory-data:/var/opt/jfrog/artifactory
+    environment:
+      JF_SHARED_DATABASE_TYPE: postgresql
+      JF_SHARED_DATABASE_DRIVER: org.postgresql.Driver
+      JF_SHARED_DATABASE_URL: jdbc:postgresql://postgres:5432/artifactory
+      JF_SHARED_DATABASE_USERNAME: artifactory
+      JF_SHARED_DATABASE_PASSWORD: password
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  jf9s-postgres-data:
+  jf9s-artifactory-data:

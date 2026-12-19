@@ -1,0 +1,16 @@
+{
+  "total_violations": 1,
+  "violations": [
+    {
+      "description": "Number of new versions and Version Age",
+      "severity": "High",
+      "type": "Operational_Risk",
+      "infected_components": ["gav://joda-time:joda-time:2.9.9"],
+      "created": "2022-03-24T14:54:42+02:00",
+      "watch_name": "OpRiskWatch",
+      "issue_id": "1ea7a8e0904b4a6c1a837e8ab437e0892dd00ad203814f3b9edfd2a3d8be3b88",
+      "violation_details_url": "http://example.internal/xray/api/v1/violations",
+      "impacted_artifacts": ["default/generic-local/jruby-complete-9.2.0.0.jar"]
+    }
+  ]
+}

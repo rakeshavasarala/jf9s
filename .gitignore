@@ -1,0 +1,12 @@
+/bin/
+/dist/
+/coverage.out
+*.exe
+*.test
+.idea/
+.vscode/
+.DS_Store
+/jf9s
+/tmp/
+/artifactory-data/
+/testdata/contract/

@@ -1,0 +1,17 @@
+jf9s:
+  currentContext: acme-prod
+  refreshRate: 30s
+  readOnly: false
+  logLevel: info
+  skin: default
+  ui:
+    defaultView: repos
+  contexts:
+    extra:
+      url: https://extra.example.internal
+      user: admin
+      password: password
+      readOnly: true
+aliases:
+  dl: repos docker-local
+  v: violations

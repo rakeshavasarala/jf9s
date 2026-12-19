@@ -1,0 +1,23 @@
+{
+  "servers": [
+    {
+      "url": "https://acme.jfrog.io/",
+      "artifactoryUrl": "https://acme.jfrog.io/artifactory/",
+      "xrayUrl": "https://acme.jfrog.io/xray/",
+      "accessUrl": "https://acme.jfrog.io/access/",
+      "user": "jdoe",
+      "password": "secret",
+      "serverId": "acme-prod",
+      "isDefault": true
+    },
+    {
+      "url": "https://lab.example.internal/",
+      "user": "admin",
+      "accessToken": "enc:abc",
+      "serverId": "lab",
+      "isDefault": false,
+      "enc": true
+    }
+  ],
+  "version": "6"
+}

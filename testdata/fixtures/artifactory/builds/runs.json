@@ -1,0 +1,9 @@
+{
+  "uri": "http://localhost:8081/artifactory/api/build/my-build",
+  "buildsNumbers": [
+    {
+      "uri": "/51",
+      "started": "2024-01-15T10:30:00.000Z"
+    }
+  ]
+}

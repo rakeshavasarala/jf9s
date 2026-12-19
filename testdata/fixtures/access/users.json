@@ -1,0 +1,11 @@
+{
+  "users": [
+    {
+      "username": "admin",
+      "uri": "/access/api/v2/users/admin",
+      "realm": "internal",
+      "status": "enabled"
+    }
+  ],
+  "cursor": ""
+}

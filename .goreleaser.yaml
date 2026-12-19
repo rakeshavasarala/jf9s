@@ -1,0 +1,31 @@
+version: 2
+project_name: jf9s
+before:
+  hooks:
+    - go mod tidy
+builds:
+  - id: jf9s
+    main: ./cmd/jf9s
+    binary: jf9s
+    env:
+      - CGO_ENABLED=0
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    ldflags:
+      - -s -w -X github.com/rakeshavasarala/jf9s/internal/app.version={{.Version}}
+checksum:
+  name_template: checksums.txt
+snapshot:
+  version_template: "{{ .Tag }}-snapshot"
+release:
+  github:
+    owner: rakeshavasarala
+    name: jf9s
+brews:
+  - name: jf9s
+    repository:
+      owner: rakeshavasarala
+      name: homebrew-tap
+    homepage: https://github.com/rakeshavasarala/jf9s
+    description: A k9s-style terminal UI for JFrog
+    license: Apache-2.0

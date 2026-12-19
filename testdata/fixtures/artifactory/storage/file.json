@@ -1,0 +1,18 @@
+{
+  "uri": "http://localhost:8081/artifactory/api/storage/libs-releases-local/readme.txt",
+  "downloadUri": "http://localhost:8081/artifactory/libs-releases-local/readme.txt",
+  "repo": "libs-releases-local",
+  "path": "/readme.txt",
+  "created": "2024-01-15T10:30:00.000Z",
+  "createdBy": "admin",
+  "lastModified": "2024-02-20T14:22:00.000Z",
+  "modifiedBy": "admin",
+  "lastUpdated": "2024-02-20T14:22:00.000Z",
+  "size": "12",
+  "mimeType": "text/plain",
+  "checksums": {
+    "md5": "d41d8cd98f00b204e9800998ecf8427e",
+    "sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

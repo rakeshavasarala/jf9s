@@ -1,0 +1,7 @@
+{
+  "uri": "http://localhost:8081/artifactory/api/storage/libs-releases-local/readme.txt",
+  "properties": {
+    "build.name": ["api"],
+    "build.number": ["51"]
+  }
+}

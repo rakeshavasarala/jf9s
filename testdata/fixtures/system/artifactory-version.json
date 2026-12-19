@@ -1,0 +1,5 @@
+{
+  "version": "7.161.26",
+  "revision": "71612600",
+  "addons": ["aol", "ldap"]
+}
