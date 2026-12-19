@@ -1,0 +1,40 @@
+jf9s ─ ctx: lab (http://fixture.jfrog.test) ─ user: admin ─ Artifactory 7.161.26 ─ Xray 3.140.0  <?>help
+<d> describe  <y> yaml/json  <p> props  <x> xray  <u> copy URL  <o> open  <c> copy  <m> move  <ctrl-d> delete
+NAME                  KIND              SIZE            MODIFIED                            MODIFIED BY            SHA256                  DOWNLOADS
+ org                  folder            0 B             2024-02-20T14:22:00.000Z            admin                                          0
+ readme.txt           file              12 B            2024-02-20T14:22:00.000Z            admin                  e3b0c44298fc            0
+
+
+
+
+
+
+
+                                             ╔══════════════════════════════ confirm ═════════════════════════════╗
+                                             ║ctx: lab                                                            ║
+                                             ║action: delete                                                      ║
+                                             ║count: 1                                                            ║
+                                             ║libs-releases-local/readme.txt                                      ║
+                                             ║                                                                    ║
+                                             ║press y to confirm, n to cancel                                     ║
+                                             ║                                                                    ║
+                                             ║                                                                    ║
+                                             ║                                                                    ║
+                                             ║                                                                    ║
+                                             ║                                                                    ║
+                                             ║                                                                    ║
+                                             ║                                                                    ║
+                                             ║>                                                                   ║
+                                             ╚════════════════════════════════════════════════════════════════════╝
+
+
+
+
+
+
+
+
+
+
+
+<tree> > libs-releases-local   Tree(libs-releases-local)[2]   ↻ 30s
