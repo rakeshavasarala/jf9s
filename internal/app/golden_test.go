@@ -129,22 +129,27 @@ func (h *goldenApp) injectKey(key tcell.Key) {
 }
 
 func (h *goldenApp) dump() string {
-	cells, w, hgt := h.screen.GetContents()
-	var b strings.Builder
-	for y := 0; y < hgt; y++ {
-		var line strings.Builder
-		for x := 0; x < w; x++ {
-			cell := cells[y*w+x]
-			if len(cell.Runes) == 0 {
-				line.WriteByte(' ')
-				continue
+	var out string
+	// SimulationScreen.GetContents returns the live front buffer, so read it on
+	// the tview event loop to stay race-free with Show/drawCell.
+	h.app.tv.QueueUpdate(func() {
+		cells, w, hgt := h.screen.GetContents()
+		var b strings.Builder
+		for y := 0; y < hgt; y++ {
+			var line strings.Builder
+			for x := 0; x < w; x++ {
+				cell := cells[y*w+x]
+				if len(cell.Runes) == 0 {
+					line.WriteByte(' ')
+					continue
+				}
+				line.WriteRune(cell.Runes[0])
 			}
-			line.WriteRune(cell.Runes[0])
+			b.WriteString(strings.TrimRight(line.String(), " "))
+			b.WriteByte('\n')
 		}
-		b.WriteString(strings.TrimRight(line.String(), " "))
-		b.WriteByte('\n')
-	}
-	out := strings.ReplaceAll(b.String(), h.url, "http://fixture.jfrog.test")
+		out = strings.ReplaceAll(b.String(), h.url, "http://fixture.jfrog.test")
+	})
 	return out
 }
 

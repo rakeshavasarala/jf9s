@@ -156,18 +156,32 @@ func (a *App) probePlatform() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 8*time.Second)
 	defer cancel()
+	art := a.platform.ArtifactoryVersion
 	if v, err := a.backend.SY.ArtifactoryVersion(ctx); err == nil {
-		a.platform.ArtifactoryVersion = v.Version
+		art = v.Version
 	}
+	xrayVer := ""
+	xrayOK := false
 	if v, err := a.backend.SY.XrayVersion(ctx); err == nil {
-		a.platform.XrayVersion = v.XrayVersion
-		a.platform.XrayAvailable = true
-		a.backend.Caps.XrayAvailable = true
+		xrayVer = v.XrayVersion
+		xrayOK = true
 	}
+	projects := false
 	if _, err := a.backend.AC.Projects(ctx); err == nil {
-		a.platform.ProjectsAvailable = true
+		projects = true
 	}
-	a.tv.QueueUpdateDraw(func() { a.renderChrome() })
+	a.tv.QueueUpdateDraw(func() {
+		a.platform.ArtifactoryVersion = art
+		if xrayOK {
+			a.platform.XrayVersion = xrayVer
+			a.platform.XrayAvailable = true
+			if a.backend != nil {
+				a.backend.Caps.XrayAvailable = true
+			}
+		}
+		a.platform.ProjectsAvailable = projects
+		a.renderChrome()
+	})
 }
 
 func (a *App) buildUI() {
