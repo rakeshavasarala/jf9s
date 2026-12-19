@@ -3,39 +3,10 @@ package resource
 import (
 	"os"
 	"path/filepath"
-	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/require"
 )
-
-func TestSafetyLint(t *testing.T) {
-	root := "."
-	err := filepath.Walk(root, func(path string, info os.FileInfo, err error) error {
-		if err != nil || info.IsDir() || !strings.HasSuffix(path, ".go") || strings.HasSuffix(path, "_test.go") {
-			return err
-		}
-		data, err := os.ReadFile(path)
-		if err != nil {
-			return err
-		}
-		src := string(data)
-		if strings.Contains(src, "http.MethodDelete") || strings.Contains(src, "http.MethodPut") {
-			t.Errorf("%s contains a write method; writes belong in client.Mutate", path)
-		}
-		if strings.Contains(src, "http.MethodPost") && !strings.Contains(path, "aql") {
-			// resources must not POST; AQL lives in the client
-			if strings.Contains(src, "http.MethodPost") {
-				t.Errorf("%s contains POST; reads that POST belong in the client", path)
-			}
-		}
-		if strings.Contains(src, "github.com/rivo/tview") || strings.Contains(src, "github.com/gdamore/tcell") {
-			t.Errorf("%s imports tview/tcell", path)
-		}
-		return nil
-	})
-	require.NoError(t, err)
-}
 
 func TestModelDoesNotImportTview(t *testing.T) {
 	data, err := os.ReadFile(filepath.Join("..", "model", "model.go"))

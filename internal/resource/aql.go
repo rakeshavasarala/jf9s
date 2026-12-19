@@ -21,7 +21,7 @@ func (v *aqlView) Columns(wide bool) []Column {
 }
 
 func (v *aqlView) List(ctx context.Context, s Scope, cursor string) (Page, error) {
-	query := strings.TrimSpace(s.Query)
+	query := strings.TrimSpace(s.Get("query"))
 	if query == "" {
 		return Page{Total: 0}, nil
 	}
@@ -98,7 +98,7 @@ func (v *aqlView) Child(r Row) (string, Scope, bool) {
 	if repo == "" {
 		return "", Scope{}, false
 	}
-	return "describe", Scope{Repo: repo, Path: p}, true
+	return "describe", ScopeRepoPath(repo, p), true
 }
 
 func AQLColumns(page Page) []Column {

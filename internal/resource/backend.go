@@ -14,19 +14,20 @@ import (
 )
 
 type Backend struct {
-	Client     *client.Client
-	RT         *artifactory.API
-	XR         *xray.API
-	AC         *access.API
-	SY         *system.API
-	Contexts   []config.Context
-	Current    config.Context
-	Caps       Capabilities
-	Platform   model.PlatformInfo
-	Logs       *LogBuffer
-	SavedAQL   map[string]string
-	OnSwitch   func(id string) error
-	OnPing     func(id string) string
+	Client        *client.Client
+	RT            *artifactory.API
+	XR            *xray.API
+	AC            *access.API
+	SY            *system.API
+	Contexts      []config.Context
+	Current       config.Context
+	Caps          Capabilities
+	XrayAvailable bool
+	Platform      model.PlatformInfo
+	Logs          *LogBuffer
+	SavedAQL      map[string]string
+	OnSwitch      func(id string) error
+	OnPing        func(id string) string
 }
 
 func NewBackend(c *client.Client, contexts []config.Context, current config.Context) *Backend {

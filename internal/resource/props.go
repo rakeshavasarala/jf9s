@@ -23,8 +23,8 @@ func (v *propsView) Columns(wide bool) []Column {
 }
 
 func (v *propsView) List(ctx context.Context, s Scope, cursor string) (Page, error) {
-	v.repo, v.path = s.Repo, s.Path
-	props, _, err := v.b.RT.StorageProperties(ctx, s.Repo, s.Path)
+	v.repo, v.path = s.Get("repo"), s.Get("path")
+	props, _, err := v.b.RT.StorageProperties(ctx, s.Get("repo"), s.Get("path"))
 	if err != nil {
 		return Page{}, err
 	}

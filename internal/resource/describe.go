@@ -23,17 +23,17 @@ func (v *describeView) Columns(wide bool) []Column {
 
 func (v *describeView) List(ctx context.Context, s Scope, cursor string) (Page, error) {
 	var (
-		info  model.FileInfo
-		props model.ItemProperties
-		stats model.FileStats
-		raw   []byte
+		info             model.FileInfo
+		props            model.ItemProperties
+		stats            model.FileStats
+		raw              []byte
 		err1, err2, err3 error
-		wg sync.WaitGroup
+		wg               sync.WaitGroup
 	)
 	wg.Add(3)
-	go func() { defer wg.Done(); info, raw, err1 = v.b.RT.StorageItem(ctx, s.Repo, s.Path) }()
-	go func() { defer wg.Done(); props, _, err2 = v.b.RT.StorageProperties(ctx, s.Repo, s.Path) }()
-	go func() { defer wg.Done(); stats, err3 = v.b.RT.StorageStats(ctx, s.Repo, s.Path) }()
+	go func() { defer wg.Done(); info, raw, err1 = v.b.RT.StorageItem(ctx, s.Get("repo"), s.Get("path")) }()
+	go func() { defer wg.Done(); props, _, err2 = v.b.RT.StorageProperties(ctx, s.Get("repo"), s.Get("path")) }()
+	go func() { defer wg.Done(); stats, err3 = v.b.RT.StorageStats(ctx, s.Get("repo"), s.Get("path")) }()
 	wg.Wait()
 	if err1 != nil {
 		return Page{}, err1
@@ -58,7 +58,7 @@ func (v *describeView) List(ctx context.Context, s Scope, cursor string) (Page, 
 	for k, vals := range props.Properties {
 		pairs = append(pairs, [2]string{"prop." + k, fmt.Sprint(vals)})
 	}
-	if v.b.Caps.XrayAvailable {
+	if v.b.XrayAvailable {
 		pairs = append(pairs, [2]string{"xray", "available"})
 	}
 	rows := make([]Row, 0, len(pairs))

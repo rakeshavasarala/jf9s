@@ -25,7 +25,7 @@ func (v *buildsView) Columns(wide bool) []Column {
 }
 
 func (v *buildsView) List(ctx context.Context, s Scope, cursor string) (Page, error) {
-	all, err := v.b.RT.ListBuilds(ctx, s.Project)
+	all, err := v.b.RT.ListBuilds(ctx, s.Get("project"))
 	if err != nil {
 		return Page{}, err
 	}
@@ -35,8 +35,8 @@ func (v *buildsView) List(ctx context.Context, s Scope, cursor string) (Page, er
 		started := ParseTime(bld.LastStarted)
 		rows = append(rows, Row{
 			Key:    name,
-			Cells:  []string{name, "", bld.LastStarted, s.Project},
-			Sort:   []any{name, "", started, s.Project},
+			Cells:  []string{name, "", bld.LastStarted, s.Get("project")},
+			Sort:   []any{name, "", started, s.Get("project")},
 			Object: bld,
 		})
 	}
@@ -46,12 +46,14 @@ func (v *buildsView) List(ctx context.Context, s Scope, cursor string) (Page, er
 func (v *buildsView) Describe(ctx context.Context, r Row) (Detail, error) {
 	return Detail{Title: r.Key, Lines: r.Cells, Raw: prettyJSON(r.Object)}, nil
 }
-func (v *buildsView) Raw(ctx context.Context, r Row) ([]byte, error) { return prettyJSON(r.Object), nil }
+func (v *buildsView) Raw(ctx context.Context, r Row) ([]byte, error) {
+	return prettyJSON(r.Object), nil
+}
 func (v *buildsView) Actions(r Row, caps Capabilities) []Action {
 	return []Action{{Binding: "d", Name: "describe"}, {Binding: "y", Name: "yaml/json"}}
 }
 func (v *buildsView) Child(r Row) (string, Scope, bool) {
-	return "buildruns", Scope{Build: r.Key}, true
+	return "buildruns", JFScope(map[string]string{"build": r.Key}), true
 }
 
 type buildRunsView struct{ b *Backend }
@@ -75,7 +77,7 @@ func (v *buildRunsView) Columns(wide bool) []Column {
 }
 
 func (v *buildRunsView) List(ctx context.Context, s Scope, cursor string) (Page, error) {
-	runs, err := v.b.RT.ListBuildRuns(ctx, s.Build, s.Project)
+	runs, err := v.b.RT.ListBuildRuns(ctx, s.Get("build"), s.Get("project"))
 	if err != nil {
 		return Page{}, err
 	}
@@ -103,7 +105,7 @@ func (v *buildRunsView) Actions(r Row, caps Capabilities) []Action {
 	return []Action{{Binding: "d", Name: "describe"}, {Binding: "y", Name: "yaml/json"}, {Binding: "x", Name: "xray"}}
 }
 func (v *buildRunsView) Child(r Row) (string, Scope, bool) {
-	return "buildartifacts", Scope{BuildNo: r.Key}, true
+	return "buildartifacts", JFScope(map[string]string{"buildNo": r.Key}), true
 }
 
 type buildArtifactsView struct {
@@ -127,7 +129,7 @@ func (v *buildArtifactsView) Columns(wide bool) []Column {
 }
 
 func (v *buildArtifactsView) List(ctx context.Context, s Scope, cursor string) (Page, error) {
-	info, _, err := v.b.RT.GetBuildInfo(ctx, s.Build, s.BuildNo, s.Project)
+	info, _, err := v.b.RT.GetBuildInfo(ctx, s.Get("build"), s.Get("buildNo"), s.Get("project"))
 	if err != nil {
 		return Page{}, err
 	}
@@ -169,7 +171,7 @@ func (v *buildArtifactsView) Actions(r Row, caps Capabilities) []Action {
 }
 func (v *buildArtifactsView) Child(r Row) (string, Scope, bool) {
 	if a, ok := r.Object.(model.BuildArtifact); ok && a.Name != "" {
-		return "tree", Scope{Path: a.Name}, true
+		return "tree", JFScope(map[string]string{"path": a.Name}), true
 	}
 	return "", Scope{}, false
 }

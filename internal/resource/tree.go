@@ -37,7 +37,7 @@ func (v *treeView) List(ctx context.Context, s Scope, cursor string) (Page, erro
 		offset, _ = strconv.Atoi(cursor)
 	}
 	limit := 500
-	result, err := v.b.RT.FolderAQL(ctx, s.Repo, s.Path, offset, limit)
+	result, err := v.b.RT.FolderAQL(ctx, s.Get("repo"), s.Get("path"), offset, limit)
 	if err != nil {
 		if client.IsStatus(err, 403) || client.IsStatus(err, 400) || client.IsStatus(err, 404) {
 			return v.fallback(ctx, s)
@@ -63,9 +63,9 @@ func (v *treeView) List(ctx context.Context, s Scope, cursor string) (Page, erro
 			}
 		}
 		p := AsString(item["path"])
-		key := path.Join(s.Repo, p, name)
+		key := path.Join(s.Get("repo"), p, name)
 		ti := model.TreeItem{
-			Repo: s.Repo, Path: strings.Trim(path.Join(p, name), "/"), Name: name,
+			Repo: s.Get("repo"), Path: strings.Trim(path.Join(p, name), "/"), Name: name,
 			Folder: kind == "folder", Size: sizeN, Modified: modified,
 			ModifiedBy: AsString(item["modified_by"]), SHA256: AsString(item["sha256"]), Downloads: downloads,
 		}
@@ -93,7 +93,7 @@ func (v *treeView) List(ctx context.Context, s Scope, cursor string) (Page, erro
 }
 
 func (v *treeView) fallback(ctx context.Context, s Scope) (Page, error) {
-	info, _, err := v.b.RT.StorageItem(ctx, s.Repo, s.Path)
+	info, _, err := v.b.RT.StorageItem(ctx, s.Get("repo"), s.Get("path"))
 	if err != nil {
 		return Page{}, err
 	}
@@ -104,10 +104,10 @@ func (v *treeView) fallback(ctx context.Context, s Scope) (Page, error) {
 		if ch.Folder {
 			kind = "folder"
 		}
-		itemPath := strings.Trim(path.Join(s.Path, name), "/")
-		ti := model.TreeItem{Repo: s.Repo, Path: itemPath, Name: name, Folder: ch.Folder}
+		itemPath := strings.Trim(path.Join(s.Get("path"), name), "/")
+		ti := model.TreeItem{Repo: s.Get("repo"), Path: itemPath, Name: name, Folder: ch.Folder}
 		rows = append(rows, Row{
-			Key:    s.Repo + "/" + itemPath,
+			Key:    s.Get("repo") + "/" + itemPath,
 			Cells:  []string{name, kind, "", "", "", "", ""},
 			Sort:   []any{name, kind, int64(0), ti.Modified, "", "", int64(0)},
 			Object: ti,
@@ -167,7 +167,7 @@ func (v *treeView) Child(r Row) (string, Scope, bool) {
 		return "", Scope{}, false
 	}
 	if item.Folder {
-		return "tree", Scope{Repo: item.Repo, Path: item.Path}, true
+		return "tree", ScopeRepoPath(item.Repo, item.Path), true
 	}
-	return "describe", Scope{Repo: item.Repo, Path: item.Path}, true
+	return "describe", ScopeRepoPath(item.Repo, item.Path), true
 }

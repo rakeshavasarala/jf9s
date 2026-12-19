@@ -31,7 +31,7 @@ func TestTreeSkipsCurrentFolderDot(t *testing.T) {
 	cli, err := client.New(config.Context{URL: srv.URL, Token: "tok", Transport: "http"}, client.Options{})
 	require.NoError(t, err)
 	view := NewTree(NewBackend(cli, nil, config.Context{ID: "lab"}))
-	page, err := view.List(context.Background(), Scope{Repo: "example-repo-local"}, "")
+	page, err := view.List(context.Background(), ScopeRepo("example-repo-local"), "")
 	require.NoError(t, err)
 	require.Len(t, page.Rows, 2)
 	require.Equal(t, "readme.txt", page.Rows[0].Cells[0])

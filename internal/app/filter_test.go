@@ -4,7 +4,8 @@ import (
 	"encoding/base64"
 	"testing"
 
-	"github.com/rakeshavasarala/jf9s/internal/resource"
+	tuiapp "github.com/rakeshavasarala/tui9s/app"
+	"github.com/rakeshavasarala/tui9s/resource"
 	"github.com/stretchr/testify/require"
 )
 
@@ -13,9 +14,9 @@ func TestFilterAndJWT(t *testing.T) {
 		{Key: "docker-local", Cells: []string{"docker-local", "LOCAL"}},
 		{Key: "maven", Cells: []string{"maven", "LOCAL"}},
 	}
-	got := filterRows(rows, "docker")
+	got := tuiapp.FilterRows(rows, "docker")
 	require.Len(t, got, 1)
-	got = filterRows(rows, "!docker")
+	got = tuiapp.FilterRows(rows, "!docker")
 	require.Len(t, got, 1)
 	require.Equal(t, "maven", got[0].Key)
 

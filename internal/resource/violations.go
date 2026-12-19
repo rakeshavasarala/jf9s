@@ -33,7 +33,7 @@ func (v *violationsView) Columns(wide bool) []Column {
 }
 
 func (v *violationsView) List(ctx context.Context, s Scope, cursor string) (Page, error) {
-	q := xray.ViolationQuery{Project: s.Project, Limit: 100, Cursor: cursor}
+	q := xray.ViolationQuery{Project: s.Get("project"), Limit: 100, Cursor: cursor}
 	if s.Filter != nil {
 		q.Severity = s.Filter["severity"]
 		q.Type = s.Filter["type"]
@@ -61,9 +61,9 @@ func (v *violationsView) List(ctx context.Context, s Scope, cursor string) (Page
 			key = fmt.Sprintf("%d", i)
 		}
 		rows = append(rows, Row{
-			Key: key,
-			Cells: []string{vio.Severity, vio.Type, vio.IssueID, vio.CVE, vio.Description, impacted, vio.WatchName, "", vio.Created},
-			Sort:  []any{vio.Severity, vio.Type, vio.IssueID, vio.CVE, vio.Description, impacted, vio.WatchName, "", created},
+			Key:    key,
+			Cells:  []string{vio.Severity, vio.Type, vio.IssueID, vio.CVE, vio.Description, impacted, vio.WatchName, "", vio.Created},
+			Sort:   []any{vio.Severity, vio.Type, vio.IssueID, vio.CVE, vio.Description, impacted, vio.WatchName, "", created},
 			Object: vio,
 		})
 	}
@@ -82,7 +82,9 @@ func (v *violationsView) Describe(ctx context.Context, r Row) (Detail, error) {
 	}
 	return Detail{Title: vio.IssueID, Lines: lines, Raw: prettyJSON(vio)}, nil
 }
-func (v *violationsView) Raw(ctx context.Context, r Row) ([]byte, error) { return prettyJSON(r.Object), nil }
+func (v *violationsView) Raw(ctx context.Context, r Row) ([]byte, error) {
+	return prettyJSON(r.Object), nil
+}
 func (v *violationsView) Actions(r Row, caps Capabilities) []Action {
 	return []Action{{Binding: "d", Name: "describe"}, {Binding: "y", Name: "yaml/json"}}
 }
@@ -102,7 +104,7 @@ func (v *violationsView) Child(r Row) (string, Scope, bool) {
 				repo, path = rest[0], rest[1]
 			}
 		}
-		return "describe", Scope{Repo: repo, Path: path}, true
+		return "describe", ScopeRepoPath(repo, path), true
 	}
 	return "describe", Scope{}, true
 }
