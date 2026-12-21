@@ -109,7 +109,7 @@ func testBackend(t *testing.T) (*Backend, *httptest.Server) {
 	require.NoError(t, err)
 	b := NewBackend(cli, []config.Context{{ID: "lab", URL: srv.URL, User: "admin", Source: "jf9s"}}, config.Context{ID: "lab", User: "admin"})
 	b.OnPing = func(id string) string { return "ok" }
-	b.Caps.XrayAvailable = true
+	b.XrayAvailable = true
 	return b, srv
 }
 
@@ -140,14 +140,14 @@ func TestAllViewsListDescribe(t *testing.T) {
 	check("ctx", Scope{})
 	repos := check("repos", Scope{})
 	require.Equal(t, "tree", mustChild(t, reg["repos"], repos.Rows[0]))
-	tree := check("tree", Scope{Repo: "libs-releases-local"})
+	tree := check("tree", ScopeRepo("libs-releases-local"))
 	require.NotEmpty(t, tree.Rows)
-	check("describe", Scope{Repo: "libs-releases-local", Path: "readme.txt"})
-	check("props", Scope{Repo: "libs-releases-local", Path: "readme.txt"})
+	check("describe", ScopeRepoPath("libs-releases-local", "readme.txt"))
+	check("props", ScopeRepoPath("libs-releases-local", "readme.txt"))
 	check("builds", Scope{})
-	check("buildruns", Scope{Build: "my-build"})
-	check("buildartifacts", Scope{Build: "my-build", BuildNo: "51"})
-	check("aql", Scope{Query: `items.find({"repo":"libs-releases-local"})`})
+	check("buildruns", JFScope(map[string]string{"build": "my-build"}))
+	check("buildartifacts", JFScope(map[string]string{"build": "my-build", "buildNo": "51"}))
+	check("aql", JFScope(map[string]string{"query": `items.find({"repo":"libs-releases-local"})`}))
 	check("violations", Scope{Filter: map[string]string{"severity": "High"}})
 	check("watches", Scope{})
 	check("policies", Scope{})
@@ -180,7 +180,7 @@ func TestTreeFallbackAndFormatHelpers(t *testing.T) {
 	defer srv.Close()
 	cli, err := client.New(config.Context{URL: srv.URL, Token: "tok", Transport: "http"}, client.Options{})
 	require.NoError(t, err)
-	page, err := NewTree(NewBackend(cli, nil, config.Context{ID: "lab"})).List(context.Background(), Scope{Repo: "libs-releases-local"}, "")
+	page, err := NewTree(NewBackend(cli, nil, config.Context{ID: "lab"})).List(context.Background(), ScopeRepo("libs-releases-local"), "")
 	require.NoError(t, err)
 	require.Equal(t, "org", page.Rows[0].Cells[0])
 

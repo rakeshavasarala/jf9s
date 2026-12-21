@@ -63,6 +63,20 @@ func TestGoldenSnapshots(t *testing.T) {
 	h.snapshot(t, "confirm")
 }
 
+func TestBuildRunsGolden(t *testing.T) {
+	h := startGoldenApp(t)
+	h.waitContains(t, "libs-releases-local")
+	h.app.runCommand("builds")
+	h.waitContains(t, "my-build")
+	h.injectKey(tcell.KeyEnter)
+	h.waitContains(t, "51")
+	h.waitContains(t, "Alt-x")
+	h.snapshot(t, "buildruns")
+	h.injectRune('?')
+	h.waitContains(t, "Alt-x")
+	h.snapshot(t, "buildruns-help")
+}
+
 type goldenApp struct {
 	app    *App
 	screen tcell.SimulationScreen
@@ -249,6 +263,14 @@ func fixtureServer(t *testing.T) *httptest.Server {
 	})
 	mux.HandleFunc("/xray/api/v1/system/version", write("xray", "version.json"))
 	mux.HandleFunc("/access/api/v1/projects", write("access", "projects.json"))
+	mux.HandleFunc("/artifactory/api/build", write("artifactory", "builds", "all.json"))
+	mux.HandleFunc("/artifactory/api/build/", func(w http.ResponseWriter, r *http.Request) {
+		if strings.Count(strings.TrimPrefix(r.URL.Path, "/artifactory/api/build/"), "/") == 0 {
+			_, _ = w.Write(readFixture(t, "artifactory", "builds", "runs.json"))
+			return
+		}
+		_, _ = w.Write(readFixture(t, "artifactory", "builds", "info.json"))
+	})
 	srv := httptest.NewServer(mux)
 	t.Cleanup(srv.Close)
 	return srv

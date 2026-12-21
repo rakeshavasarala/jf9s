@@ -15,7 +15,9 @@ jobs:
       - name: test
         run: go test -race ./...
       - name: safety lint
-        run: go test ./internal/resource -run TestSafetyLint -count=1
+        run: |
+          go install github.com/rakeshavasarala/tui9s/cmd/safetylint@v0.2.0
+          go vet -vettool="$(go env GOPATH)/bin/safetylint" -allow-post=aql ./internal/resource
       - name: golangci-lint
         uses: golangci/golangci-lint-action@v8
         with:

@@ -1,0 +1,9 @@
+plugins:
+  xray-build-scan:
+    shortCut: Alt-x
+    description: Xray scan of this build (jf build-scan)
+    scopes: [buildruns]
+    command: jf
+    args: [build-scan, "$BUILD", "$BUILD_NUMBER", --vuln, "?--project=$PROJECT"]
+    background: true
+    readOnly: true

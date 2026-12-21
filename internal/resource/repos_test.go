@@ -37,7 +37,7 @@ func TestReposColumnsAndChild(t *testing.T) {
 	child, scope, ok := view.Child(page.Rows[0])
 	require.True(t, ok)
 	require.Equal(t, "tree", child)
-	require.Equal(t, "libs-releases-local", scope.Repo)
+	require.Equal(t, "libs-releases-local", scope.Get("repo"))
 	acts := view.Actions(page.Rows[0], Capabilities{ReadOnly: true, WritesEnabled: false})
 	for _, a := range acts {
 		require.False(t, a.Mutates)

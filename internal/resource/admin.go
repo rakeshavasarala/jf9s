@@ -37,7 +37,9 @@ func (v *watchesView) List(ctx context.Context, s Scope, cursor string) (Page, e
 func (v *watchesView) Describe(ctx context.Context, r Row) (Detail, error) {
 	return Detail{Title: r.Key, Lines: r.Cells, Raw: prettyJSON(r.Object)}, nil
 }
-func (v *watchesView) Raw(ctx context.Context, r Row) ([]byte, error) { return prettyJSON(r.Object), nil }
+func (v *watchesView) Raw(ctx context.Context, r Row) ([]byte, error) {
+	return prettyJSON(r.Object), nil
+}
 func (v *watchesView) Actions(r Row, caps Capabilities) []Action {
 	return []Action{{Binding: "d", Name: "describe"}, {Binding: "y", Name: "yaml/json"}}
 }
@@ -69,7 +71,9 @@ func (v *policiesView) List(ctx context.Context, s Scope, cursor string) (Page, 
 func (v *policiesView) Describe(ctx context.Context, r Row) (Detail, error) {
 	return Detail{Title: r.Key, Lines: r.Cells, Raw: prettyJSON(r.Object)}, nil
 }
-func (v *policiesView) Raw(ctx context.Context, r Row) ([]byte, error) { return prettyJSON(r.Object), nil }
+func (v *policiesView) Raw(ctx context.Context, r Row) ([]byte, error) {
+	return prettyJSON(r.Object), nil
+}
 func (v *policiesView) Actions(r Row, caps Capabilities) []Action {
 	return []Action{{Binding: "d", Name: "describe"}, {Binding: "y", Name: "yaml/json"}}
 }
@@ -98,9 +102,9 @@ func (v *usersView) List(ctx context.Context, s Scope, cursor string) (Page, err
 			admin = "yes"
 		}
 		rows = append(rows, Row{
-			Key: u.Username,
-			Cells: []string{u.Username, u.Realm, u.Status, admin, strings.Join(u.Groups, ","), u.LastLoggedIn},
-			Sort:  []any{u.Username, u.Realm, u.Status, admin, strings.Join(u.Groups, ","), ParseTime(u.LastLoggedIn)},
+			Key:    u.Username,
+			Cells:  []string{u.Username, u.Realm, u.Status, admin, strings.Join(u.Groups, ","), u.LastLoggedIn},
+			Sort:   []any{u.Username, u.Realm, u.Status, admin, strings.Join(u.Groups, ","), ParseTime(u.LastLoggedIn)},
 			Object: u,
 		})
 	}
@@ -123,7 +127,9 @@ func (v *usersView) Raw(ctx context.Context, r Row) ([]byte, error) {
 func (v *usersView) Actions(r Row, caps Capabilities) []Action {
 	return []Action{{Binding: "d", Name: "describe"}, {Binding: "y", Name: "yaml/json"}}
 }
-func (v *usersView) Child(r Row) (string, Scope, bool) { return "describe", Scope{Query: r.Key}, true }
+func (v *usersView) Child(r Row) (string, Scope, bool) {
+	return "describe", JFScope(map[string]string{"query": r.Key}), true
+}
 
 type groupsView struct{ b *Backend }
 
@@ -148,7 +154,9 @@ func (v *groupsView) List(ctx context.Context, s Scope, cursor string) (Page, er
 func (v *groupsView) Describe(ctx context.Context, r Row) (Detail, error) {
 	return Detail{Title: r.Key, Lines: r.Cells, Raw: prettyJSON(r.Object)}, nil
 }
-func (v *groupsView) Raw(ctx context.Context, r Row) ([]byte, error) { return prettyJSON(r.Object), nil }
+func (v *groupsView) Raw(ctx context.Context, r Row) ([]byte, error) {
+	return prettyJSON(r.Object), nil
+}
 func (v *groupsView) Actions(r Row, caps Capabilities) []Action {
 	return []Action{{Binding: "d", Name: "describe"}, {Binding: "y", Name: "yaml/json"}}
 }
@@ -239,9 +247,9 @@ func (v *tokensView) List(ctx context.Context, s Scope, cursor string) (Page, er
 			ref = "yes"
 		}
 		rows = append(rows, Row{
-			Key: t.TokenID,
-			Cells: []string{t.TokenID, t.Subject, t.Description, t.Scope, issued.Format(time.RFC3339), expires, last, ref},
-			Sort:  []any{t.TokenID, t.Subject, t.Description, t.Scope, issued, expT, lastT, ref},
+			Key:    t.TokenID,
+			Cells:  []string{t.TokenID, t.Subject, t.Description, t.Scope, issued.Format(time.RFC3339), expires, last, ref},
+			Sort:   []any{t.TokenID, t.Subject, t.Description, t.Scope, issued, expT, lastT, ref},
 			Object: t,
 		})
 	}
@@ -250,7 +258,9 @@ func (v *tokensView) List(ctx context.Context, s Scope, cursor string) (Page, er
 func (v *tokensView) Describe(ctx context.Context, r Row) (Detail, error) {
 	return Detail{Title: r.Key, Lines: r.Cells, Raw: prettyJSON(r.Object)}, nil
 }
-func (v *tokensView) Raw(ctx context.Context, r Row) ([]byte, error) { return prettyJSON(r.Object), nil }
+func (v *tokensView) Raw(ctx context.Context, r Row) ([]byte, error) {
+	return prettyJSON(r.Object), nil
+}
 func (v *tokensView) Actions(r Row, caps Capabilities) []Action {
 	return FilterActions([]Action{
 		{Binding: "d", Name: "describe"},
@@ -282,9 +292,9 @@ func (v *projectsView) List(ctx context.Context, s Scope, cursor string) (Page, 
 	rows := make([]Row, 0, len(list))
 	for _, p := range list {
 		rows = append(rows, Row{
-			Key: p.ProjectKey,
-			Cells: []string{p.ProjectKey, p.DisplayName, FormatBytes(p.StorageQuotaBytes), "", ""},
-			Sort:  []any{p.ProjectKey, p.DisplayName, p.StorageQuotaBytes, int64(0), int64(0)},
+			Key:    p.ProjectKey,
+			Cells:  []string{p.ProjectKey, p.DisplayName, FormatBytes(p.StorageQuotaBytes), "", ""},
+			Sort:   []any{p.ProjectKey, p.DisplayName, p.StorageQuotaBytes, int64(0), int64(0)},
 			Object: p,
 		})
 	}
@@ -294,10 +304,12 @@ func (v *projectsView) Describe(ctx context.Context, r Row) (Detail, error) {
 	p, _ := r.Object.(model.Project)
 	return Detail{Title: p.ProjectKey, Lines: r.Cells, Raw: prettyJSON(p)}, nil
 }
-func (v *projectsView) Raw(ctx context.Context, r Row) ([]byte, error) { return prettyJSON(r.Object), nil }
+func (v *projectsView) Raw(ctx context.Context, r Row) ([]byte, error) {
+	return prettyJSON(r.Object), nil
+}
 func (v *projectsView) Actions(r Row, caps Capabilities) []Action {
 	return []Action{{Binding: "d", Name: "describe"}, {Binding: "y", Name: "yaml/json"}}
 }
 func (v *projectsView) Child(r Row) (string, Scope, bool) {
-	return "repos", Scope{Project: r.Key}, true
+	return "repos", JFScope(map[string]string{"project": r.Key}), true
 }

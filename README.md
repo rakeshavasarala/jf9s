@@ -46,6 +46,34 @@ jf9s --url https://acme.jfrog.io --readonly
 
 Write actions (`Ctrl-D`, copy, move, zap, revoke) ask for confirmation and are hidden in `--readonly` mode.
 
+## Plugins
+
+Custom actions live in `~/.config/jf9s/plugins.yaml` and `~/.config/jf9s/plugins.d/*.yaml`. `:plugins` lists what loaded; `:runs` lists recent runs.
+
+jf9s ships one default plugin on the build runs view:
+
+- `x` shows Xray results already stored for the selected item.
+- `Alt-x` runs a fresh `jf build-scan` of the selected build. It needs the `jf` CLI on `PATH` and a context that came from the `jf` CLI.
+
+Opt-in file scan (downloads the file first, so it is not a default):
+
+```yaml
+plugins:
+  file-scan:
+    shortCut: Alt-s
+    description: Download and scan this file
+    scopes: [tree]
+    when: {kind: file}
+    workdir: true
+    steps:
+      - command: jf
+        args: [rt, download, "$ITEM_REF", "$WORKDIR/"]
+      - command: jf
+        args: [scan, "$WORKDIR/$FILE"]
+    background: true
+    readOnly: true
+```
+
 ## Local Artifactory OSS
 
 ```bash

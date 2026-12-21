@@ -37,7 +37,7 @@ func (v *reposView) List(ctx context.Context, s Scope, cursor string) (Page, err
 	if cursor != "" {
 		offset, _ = strconv.Atoi(cursor)
 	}
-	list, err := v.b.RT.ListRepositories(ctx, "", "", s.Project, 500, offset)
+	list, err := v.b.RT.ListRepositories(ctx, "", "", s.Get("project"), 500, offset)
 	if err != nil {
 		return Page{}, err
 	}
@@ -68,7 +68,7 @@ func (v *reposView) List(ctx context.Context, s Scope, cursor string) (Page, err
 		}
 		project := repo.Project
 		if project == "" {
-			project = s.Project
+			project = s.Get("project")
 		}
 		cells := []string{repo.Key, repo.Type, repo.PackageType, project, files, size, pct, repo.URL, "", ""}
 		if len(cells) > len(cols) {
@@ -138,5 +138,5 @@ func (v *reposView) Actions(r Row, caps Capabilities) []Action {
 }
 
 func (v *reposView) Child(r Row) (string, Scope, bool) {
-	return "tree", Scope{Repo: r.Key, Path: ""}, true
+	return "tree", ScopeRepo(r.Key), true
 }

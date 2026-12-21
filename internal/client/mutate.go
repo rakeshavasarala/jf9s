@@ -3,9 +3,10 @@ package client
 import (
 	"context"
 	"fmt"
-	"net/http"
 	"net/url"
 	"time"
+
+	"github.com/rakeshavasarala/tui9s/safety"
 )
 
 // Op describes a mutating call that must go through Mutate.
@@ -20,11 +21,11 @@ type Op struct {
 }
 
 func (c *Client) Mutate(ctx context.Context, op Op) (*Response, error) {
-	if c.readOnly {
-		return nil, fmt.Errorf("read-only mode: %s blocked", op.Summary)
-	}
-	if op.Method == "" || op.Method == http.MethodGet {
-		return nil, fmt.Errorf("mutate requires a write method")
+	if err := (safety.Gate{ReadOnly: c.readOnly}).AllowWrite(op.Method); err != nil {
+		if c.readOnly {
+			return nil, fmt.Errorf("read-only mode: %s blocked", op.Summary)
+		}
+		return nil, err
 	}
 	resp, err := c.Do(ctx, Request{
 		Method:      op.Method,
