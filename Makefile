@@ -16,7 +16,7 @@ staticcheck:
 
 lint: vet staticcheck
 	golangci-lint run ./...
-	$(GO) install github.com/rakeshavasarala/tui9s/cmd/safetylint@v0.1.0
+	$(GO) install github.com/rakeshavasarala/tui9s/cmd/safetylint@v0.2.0
 	$(GO) vet -vettool=$$($(GO) env GOPATH)/bin/safetylint -allow-post=aql ./internal/resource
 
 build:
