@@ -1,0 +1,40 @@
+jf9s ─ ctx: lab (http://fixture.jfrog.test) ─ user: admin ─ Artifactory 7.161.26 ─ Xray 3.140.0  <?>help
+<d> describe  <y> yaml/json  <x> xray  <Alt-x> Xray scan of this build (jf build-scan) (ro)
+NUMBER            STARTED                             AGENT            VCS REVISION             MODULES             ARTIFACTS             PROMOTION
+ 51               2024-01-15T10:30:00.000Z
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<buildruns> > my-build   Build runs(all)[1]   ↻ 30s

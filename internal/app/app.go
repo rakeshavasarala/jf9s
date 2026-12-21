@@ -12,9 +12,11 @@ import (
 	"github.com/rakeshavasarala/jf9s/internal/client"
 	"github.com/rakeshavasarala/jf9s/internal/config"
 	"github.com/rakeshavasarala/jf9s/internal/model"
+	"github.com/rakeshavasarala/jf9s/internal/plugins"
 	"github.com/rakeshavasarala/jf9s/internal/resource"
 	tuiapp "github.com/rakeshavasarala/tui9s/app"
 	tuicfg "github.com/rakeshavasarala/tui9s/config"
+	tuiplugin "github.com/rakeshavasarala/tui9s/plugin"
 	tuires "github.com/rakeshavasarala/tui9s/resource"
 	"github.com/rakeshavasarala/tui9s/safety"
 	"github.com/rakeshavasarala/tui9s/ui"
@@ -489,6 +491,19 @@ func (h *jfHost) Offline(core *tuiapp.App, view string) bool {
 		return true
 	}
 	return false
+}
+
+func (h *jfHost) PluginDefaults() []byte { return plugins.Defaults() }
+func (h *jfHost) PluginEnv() (map[string]string, error) {
+	return plugins.Env(h.app.cfg.Current)
+}
+func (h *jfHost) ReservedChords() []string { return nil }
+func (h *jfHost) AuditPlugin(e tuiplugin.PluginAuditEntry) {
+	plugins.Audit(e)
+}
+func (h *jfHost) AppVarNames() []string { return plugins.AppVarNames() }
+func (h *jfHost) AppVars() map[string]string {
+	return plugins.AppVars(h.app.cfg.Current)
 }
 
 func (h *jfHost) CellStyle(text string) tcell.Color {

@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/gdamore/tcell/v2 v2.13.10
-	github.com/rakeshavasarala/tui9s v0.1.0
+	github.com/rakeshavasarala/tui9s v0.2.0
 	github.com/rivo/tview v0.42.0
 	github.com/spf13/cobra v1.10.2
 	github.com/stretchr/testify v1.12.1
