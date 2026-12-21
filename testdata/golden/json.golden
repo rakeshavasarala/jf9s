@@ -1,0 +1,40 @@
+jf9s ─ ctx: lab (http://fixture.jfrog.test) ─ user: admin ─ Artifactory 7.161.26 ─ Xray 3.140.0  <?>help
+<d> describe  <y> yaml/json  <x> xray  <z> zap cache
+KEY                      TYPE       PKG         PROJECT      FILES      SIZE         % OF TOTAL      REMOTE URL
+ docker-remote           REMOTE     Docker                                                           https://registry-1.docker.io/
+ libs-releases-local     LOCAL      Generic                  5          1.24 MB      2.08%           http://localhost:8081/artifactory/libs-releases-local
+
+                                   ╔══════════════════════════════════════════ raw ═════════════════════════════════════════╗
+                                   ║{                                                                                       ║
+                                   ║  "key": "docker-remote",                                                               ║
+                                   ║  "type": "REMOTE",                                                                     ║
+                                   ║  "description": "Remote docker",                                                       ║
+                                   ║  "url": "https://registry-1.docker.io/",                                               ║
+                                   ║  "packageType": "Docker",                                                              ║
+                                   ║  "upstreamRepoKey": null                                                               ║
+                                   ║}                                                                                       ║
+                                   ║                                                                                        ║
+                                   ║                                                                                        ║
+                                   ║                                                                                        ║
+                                   ║                                                                                        ║
+                                   ║                                                                                        ║
+                                   ║                                                                                        ║
+                                   ║                                                                                        ║
+                                   ║                                                                                        ║
+                                   ║                                                                                        ║
+                                   ║                                                                                        ║
+                                   ║                                                                                        ║
+                                   ║                                                                                        ║
+                                   ║                                                                                        ║
+                                   ║                                                                                        ║
+                                   ║                                                                                        ║
+                                   ║                                                                                        ║
+                                   ║                                                                                        ║
+                                   ║                                                                                        ║
+                                   ╚════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+
+
+
+<repos>   Repositories(all)[2]   ↻ 30s
