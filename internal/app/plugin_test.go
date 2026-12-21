@@ -26,7 +26,7 @@ func TestDefaultBuildScanUsesFakeJF(t *testing.T) {
 
 	application, screen, url, done := startPluginGolden(t, true, "")
 	_ = done
-	application.core.Reset("buildruns", resource.JFScope(map[string]string{"build": "my-build"}), "buildruns")
+	resetOnUI(application, "buildruns", resource.JFScope(map[string]string{"build": "my-build"}), "buildruns")
 	waitDump(t, application, screen, url, "51")
 	screen.InjectKey(tcell.KeyRune, 'x', tcell.ModAlt)
 	deadline := time.Now().Add(4 * time.Second)
@@ -54,7 +54,7 @@ func TestDefaultBuildScanAddsProject(t *testing.T) {
 	t.Setenv("PATH", bin+string(os.PathListSeparator)+os.Getenv("PATH"))
 
 	application, screen, url, _ := startPluginGolden(t, true, "acme")
-	application.core.Reset("buildruns", resource.JFScope(map[string]string{"build": "my-build", "project": "acme"}), "buildruns")
+	resetOnUI(application, "buildruns", resource.JFScope(map[string]string{"build": "my-build", "project": "acme"}), "buildruns")
 	waitDump(t, application, screen, url, "51")
 	screen.InjectKey(tcell.KeyRune, 'x', tcell.ModAlt)
 	deadline := time.Now().Add(4 * time.Second)
@@ -77,7 +77,7 @@ func TestMissingJFReported(t *testing.T) {
 	t.Setenv("XDG_STATE_HOME", t.TempDir())
 	t.Setenv("PATH", t.TempDir())
 	application, screen, url, _ := startPluginGolden(t, true, "")
-	application.core.Reset("buildruns", resource.JFScope(map[string]string{"build": "my-build"}), "buildruns")
+	resetOnUI(application, "buildruns", resource.JFScope(map[string]string{"build": "my-build"}), "buildruns")
 	waitDump(t, application, screen, url, "51")
 	screen.InjectKey(tcell.KeyRune, 'x', tcell.ModAlt)
 	waitDump(t, application, screen, url, "needs the jf CLI on PATH")
@@ -117,6 +117,12 @@ func startPluginGolden(t *testing.T, fromJF bool, project string) (*App, tcell.S
 		screen.Fini()
 	})
 	return application, screen, srv.URL, done
+}
+
+func resetOnUI(application *App, view string, scope resource.Scope, title string) {
+	application.tv.QueueUpdateDraw(func() {
+		application.core.Reset(view, scope, title)
+	})
 }
 
 func waitDump(t *testing.T, application *App, screen tcell.SimulationScreen, url, needle string) {
