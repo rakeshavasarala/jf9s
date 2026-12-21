@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Adopt tui9s v0.2.0 plugins, including the default `xray-build-scan` action on build runs
+- Adopt tui9s v0.2.1 plugins, including the default `xray-build-scan` action on build runs
 
 ## 1.0.0
 
